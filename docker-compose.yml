@@ -1,0 +1,16 @@
+services:
+  # `docker compose run --rm test` runs the test suite in a container (no local Java or Maven needed)
+  test:
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven-cache:/root/.m2
+    command: mvn -B verify
+
+  # `docker compose up app` builds the image (tests included) and runs the demo
+  app:
+    build: .
+
+volumes:
+  maven-cache:
